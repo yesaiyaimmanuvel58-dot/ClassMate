@@ -1,5 +1,5 @@
-
-const API_URL = "http://localhost:5000/api/auth";
+```javascript
+const API_URL = "/api/auth";
 
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
@@ -91,3 +91,4 @@ loginForm.addEventListener("submit", async (event) => {
         message.style.color = "red";
     }
 });
+```

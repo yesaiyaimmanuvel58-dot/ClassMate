@@ -11,7 +11,7 @@ if (!token) {
     window.location.href = "auth.html";
 } else {
 
-    const API_BASE = "http://localhost:5000/api";
+    const API_BASE = "/api";
 
     // STUDENT DATA
     let subjects = [];
