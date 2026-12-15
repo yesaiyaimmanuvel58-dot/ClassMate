@@ -1,4 +1,4 @@
-```javascript
+
 const API_URL = "/api/auth";
 
 const loginForm = document.getElementById("loginForm");
@@ -91,4 +91,3 @@ loginForm.addEventListener("submit", async function (event) {
         message.style.color = "red";
     }
 });
-```
