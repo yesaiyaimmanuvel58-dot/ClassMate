@@ -5,20 +5,20 @@ const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 const message = document.getElementById("authMessage");
 
-document.getElementById("showRegister").addEventListener("click", () => {
+document.getElementById("showRegister").addEventListener("click", function () {
     loginForm.classList.add("hidden");
     registerForm.classList.remove("hidden");
     message.textContent = "";
 });
 
-document.getElementById("showLogin").addEventListener("click", () => {
+document.getElementById("showLogin").addEventListener("click", function () {
     registerForm.classList.add("hidden");
     loginForm.classList.remove("hidden");
     message.textContent = "";
 });
 
 // REGISTER
-registerForm.addEventListener("submit", async (event) => {
+registerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const name = document.getElementById("registerName").value.trim();
@@ -28,12 +28,12 @@ registerForm.addEventListener("submit", async (event) => {
     message.textContent = "Creating account...";
 
     try {
-        const response = await fetch(`${API_URL}/register`, {
+        const response = await fetch(API_URL + "/register", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ name, email, password })
+            body: JSON.stringify({ name: name, email: email, password: password })
         });
 
         const result = await response.json();
@@ -58,7 +58,7 @@ registerForm.addEventListener("submit", async (event) => {
 });
 
 // LOGIN
-loginForm.addEventListener("submit", async (event) => {
+loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const email = document.getElementById("loginEmail").value.trim();
@@ -67,12 +67,12 @@ loginForm.addEventListener("submit", async (event) => {
     message.textContent = "Logging in...";
 
     try {
-        const response = await fetch(`${API_URL}/login`, {
+        const response = await fetch(API_URL + "/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ email, password })
+            body: JSON.stringify({ email: email, password: password })
         });
 
         const result = await response.json();
