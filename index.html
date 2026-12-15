@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f6fc">
+
+    <title>ClassMate - Smart Student Planner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">C</span>
+            <h2>ClassMate<span>.</span></h2>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#subjects" class="nav-link" data-page="subjects">
+                <span>▤</span> My Subjects
+            </a>
+
+            <a href="#tasks" class="nav-link" data-page="tasks">
+                <span>✓</span> My Tasks
+            </a>
+
+            <a href="#schedule" class="nav-link" data-page="schedule">
+                <span>▦</span> Timetable
+            </a>
+
+            <a href="#exams" class="nav-link" data-page="exams">
+                <span>◎</span> Exam Planner
+            </a>
+
+            <a href="#progress" class="nav-link" data-page="progress">
+                <span>▥</span> Progress
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#settings" class="nav-link" data-page="settings">
+                <span>⚙</span> Settings
+            </a>
+
+            <div class="sidebar-note">
+                <div>✨</div>
+                <h4>Keep Learning!</h4>
+                <p>Every small step matters.</p>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div class="mobile-logo">ClassMate.</div>
+
+            <div class="header-text">
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Welcome back! Let's make today productive.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="profileAvatar">S</div>
+                <div>
+                    <h4 id="profileName">Student</h4>
+                    <small>My Account</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <div class="banner-content">
+                    <span class="banner-label">YOUR LEARNING JOURNEY</span>
+
+                    <h2>Make Today Count! 🚀</h2>
+
+                    <p>
+                        Small progress every day leads to big results.
+                        Keep learning and stay focused!
+                    </p>
+
+                    <button class="banner-button" onclick="showPage('tasks')">
+                        Explore My Tasks →
+                    </button>
+                </div>
+
+                <div class="banner-art">🎓</div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats">
+
+                <div class="card">
+                    <div class="card-top">
+                        <span>Total Subjects</span>
+                        <span class="card-icon purple">▤</span>
+                    </div>
+                    <h2 id="totalSubjects">0</h2>
+                    <p>Your learning subjects</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <span>Pending Tasks</span>
+                        <span class="card-icon orange">✓</span>
+                    </div>
+                    <h2 id="pendingTasks">0</h2>
+                    <p>Tasks to complete</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <span>Upcoming Exams</span>
+                        <span class="card-icon blue">▦</span>
+                    </div>
+                    <h2 id="totalExams">0</h2>
+                    <p>Scheduled examinations</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <span>Completion</span>
+                        <span class="card-icon green">↗</span>
+                    </div>
+                    <h2 id="completionRate">0%</h2>
+                    <p>Task completion rate</p>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD GRID -->
+            <div class="dashboard-grid">
+
+                <div class="content-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Recent Tasks</h2>
+                            <p>Your latest study activities.</p>
+                        </div>
+
+                        <button class="text-button" onclick="showPage('tasks')">
+                            View All →
+                        </button>
+                    </div>
+
+                    <div id="dashboardTasks"></div>
+                </div>
+
+
+                <div class="content-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>My Progress</h2>
+                            <p>Your overall learning activity.</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-circle" id="dashboardCircle">
+                        <div>
+                            <strong id="dashboardProgress">0%</strong>
+                            <small>Completed</small>
+                        </div>
+                    </div>
+
+                    <p class="progress-message" id="progressMessage">
+                        Start adding tasks to track your progress!
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Upcoming Schedule</h2>
+                        <p>Your next study sessions.</p>
+                    </div>
+
+                    <button class="text-button" onclick="showPage('schedule')">
+                        View Timetable →
+                    </button>
+                </div>
+
+                <div id="dashboardSchedule"></div>
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECTS PAGE -->
+        <section class="page" id="subjects">
+
+            <div class="page-intro">
+                <h2>My Subjects 📚</h2>
+                <p>Organize and manage your learning subjects.</p>
+            </div>
+
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <h2>Add New Subject</h2>
+                </div>
+
+                <form id="subjectForm" class="form-row">
+
+                    <input type="text" id="subjectInput"
+                        placeholder="Enter subject name" required>
+
+                    <button type="submit" class="primary-button">
+                        + Add Subject
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="subject-grid" id="subjectList"></div>
+
+        </section>
+
+
+        <!-- TASKS PAGE -->
+        <section class="page" id="tasks">
+
+            <div class="page-intro">
+                <h2>My Daily Tasks 📝</h2>
+                <p>Plan your activities and complete your goals.</p>
+            </div>
+
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <h2>Create New Task</h2>
+                </div>
+
+                <form id="taskForm" class="form-row">
+
+                    <input type="text" id="taskInput"
+                        placeholder="What do you need to study?" required>
+
+                    <button type="submit" class="primary-button">
+                        + Add Task
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="content-section">
+                <div class="section-heading">
+                    <h2>All My Tasks</h2>
+                    <span class="section-tag" id="taskSummary">0 Tasks</span>
+                </div>
+
+                <div id="taskList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- TIMETABLE PAGE -->
+        <section class="page" id="schedule">
+
+            <div class="page-intro">
+                <h2>Study Timetable 📅</h2>
+                <p>Plan your daily study sessions.</p>
+            </div>
+
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <h2>Add Study Session</h2>
+                </div>
+
+                <form id="scheduleForm" class="form-row">
+
+                    <input type="text" id="scheduleSubject"
+                        placeholder="Subject / Activity" required>
+
+                    <input type="time" id="scheduleTime" required>
+
+                    <button type="submit" class="primary-button">
+                        + Add Session
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="content-section">
+                <h2>My Study Schedule</h2>
+                <div id="scheduleList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- EXAM PLANNER PAGE -->
+        <section class="page" id="exams">
+
+            <div class="page-intro">
+                <h2>Exam Planner 🎯</h2>
+                <p>Keep track of your upcoming examinations.</p>
+            </div>
+
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <h2>Add New Exam</h2>
+                </div>
+
+                <form id="examForm" class="form-row">
+
+                    <input type="text" id="examSubject"
+                        placeholder="Exam / Subject name" required>
+
+                    <input type="date" id="examDate" required>
+
+                    <button type="submit" class="primary-button">
+                        + Add Exam
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="content-section">
+                <h2>Upcoming Examinations</h2>
+                <div id="examList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS PAGE -->
+        <section class="page" id="progress">
+
+            <div class="page-intro">
+                <h2>My Progress 📊</h2>
+                <p>See how much you have achieved.</p>
+            </div>
+
+            <div class="stats">
+
+                <div class="card">
+                    <h3>Total Tasks</h3>
+                    <h2 id="progressTotal">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Completed Tasks</h3>
+                    <h2 id="progressCompleted">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Pending Tasks</h3>
+                    <h2 id="progressPending">0</h2>
+                </div>
+
+            </div>
+
+            <div class="content-section">
+                <h2>Overall Progress</h2>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+                <h2 id="progressText">0% Completed</h2>
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="settings">
+
+            <div class="page-intro">
+                <h2>Settings ⚙️</h2>
+                <p>Personalize your ClassMate experience.</p>
+            </div>
+
+            <div class="content-section">
+
+                <h2>Student Profile</h2>
+
+                <form id="settingsForm">
+
+                    <label for="studentName">Your Name</label>
+
+                    <input type="text" id="studentName"
+                        placeholder="Enter your name" required>
+
+                    <button type="submit" class="primary-button">
+                        Save Settings
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="content-section">
+                <h2>About ClassMate</h2>
+                <p>
+                    ClassMate is a student study planner designed
+                    to organize subjects, tasks, timetables,
+                    examinations and learning progress.
+                </p>
+            </div>
+
+            <!-- LOGOUT SECTION -->
+            <div class="content-section">
+                <h2>Account</h2>
+                <p>Logout safely from your ClassMate account.</p>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="logoutButton"
+                    style="background: #e74c3c; margin-top: 15px;"
+                >
+                    Logout
+                </button>
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>© 2026 ClassMate. Made for Students ❤️</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
